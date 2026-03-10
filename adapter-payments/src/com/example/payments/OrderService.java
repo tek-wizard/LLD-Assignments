@@ -10,11 +10,15 @@ public class OrderService {
         this.gateways = Objects.requireNonNull(gateways, "gateways");
     }
 
-    // Smell: still switches; your refactor should remove this by ensuring map contains adapters.
     public String charge(String provider, String customerId, int amountCents) {
         Objects.requireNonNull(provider, "provider");
         PaymentGateway gw = gateways.get(provider);
-        if (gw == null) throw new IllegalArgumentException("unknown provider: " + provider);
+        
+        if (gw == null) {
+            throw new IllegalArgumentException("Unknown provider: " + provider);
+        }
+        
+        // No more switching logic; the adapter handles the translation
         return gw.charge(customerId, amountCents);
     }
 }
